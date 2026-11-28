@@ -1,0 +1,70 @@
+
+@startuml
+
+title Location Module - OpenMRS Core
+
+top to bottom direction
+
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam shadowing false
+skinparam padding 5
+
+scale max 1100*650
+
+
+interface LocationService {
+    + setLocationDAO(LocationDAO): void
+    + saveLocation(Location): Location
+    + getLocation(Integer): Location
+    + getLocation(String): Location
+    + getAllLocations(): List<Location>
+    + getAllLocations(boolean): List<Location>
+}
+
+class LocationServiceImpl {
+    - dao: LocationDAO
+    + setLocationDAO(LocationDAO): void
+    + saveLocation(Location): Location
+    + getLocation(Integer): Location
+    + getLocation(String): Location
+    + getAllLocations(): List<Location>
+    + getAllLocations(boolean): List<Location>
+}
+
+interface LocationDAO {
+    + saveLocation(Location): Location
+    + getLocation(Integer): Location
+    + getLocation(String): Location
+    + getAllLocations(boolean): List<Location>
+}
+
+class Location <<entity>> {
+    - locationId: Integer
+    - address1: String
+    - cityVillage: String
+    - stateProvince: String
+    - country: String
+    - postalCode: String
+    - latitude: String
+    - longitude: String
+    - parentLocation: Location
+    - childLocations: Set<Location>
+    + getLocationId(): Integer
+    + setLocationId(Integer): void
+    + getParentLocation(): Location
+    + setParentLocation(Location): void
+    + getId(): Integer
+    + setId(Integer): void
+}
+
+LocationServiceImpl .right.|> LocationService : implements
+LocationServiceImpl -down-> LocationDAO : uses
+
+LocationService .down.> Location : manages
+LocationServiceImpl .right.> Location : processes
+LocationDAO .right.> Location : accesses
+
+Location -right-> Location : parent/child
+
+@enduml
